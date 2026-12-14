@@ -29,6 +29,7 @@ export enum ApiEndpoints {
     LOGOUT = '/users/logout',
     CURRENT_USER = '/users/me',
     REGISTER = '/users/register',
+    BRANDS = '/brands',
 }
 
 /**
