@@ -62,6 +62,14 @@ export class AppPage {
         return this.page.getByText(Messages.EMAIL_FORMAT_INVALID);
     }
 
+    // Product cards on the home page that can be bought (not out of stock).
+    get availableProductCards(): Locator {
+        return this.page
+            .getByRole('link')
+            .filter({ has: this.page.getByRole('heading', { level: 5 }) })
+            .filter({ hasNotText: Messages.OUT_OF_STOCK });
+    }
+
     // ==================== Actions ====================
 
     /**
@@ -124,5 +132,28 @@ export class AppPage {
     async loginAndVerify(email: string, password: string): Promise<void> {
         await this.login(email, password);
         await expect(this.username).toBeVisible();
+    }
+
+    /**
+     * Opens the first in-stock product from the home page product list.
+     * Callers assert the list has loaded (`availableProductCards`) first.
+     *
+     * @returns {Promise<string>} The name of the opened product.
+     */
+    async openFirstAvailableProduct(): Promise<string> {
+        const [firstName] = await this.availableProductCards
+            .getByRole('heading', { level: 5 })
+            .allInnerTexts();
+        const name = (firstName ?? '').trim();
+        await this.availableProductCards
+            .filter({
+                has: this.page.getByRole('heading', {
+                    level: 5,
+                    name,
+                    exact: true,
+                }),
+            })
+            .click();
+        return name;
     }
 }

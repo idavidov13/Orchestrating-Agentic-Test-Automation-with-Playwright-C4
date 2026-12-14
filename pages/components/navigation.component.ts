@@ -57,6 +57,15 @@ export class NavigationComponent {
         return this.page.getByTestId('nav-sign-out');
     }
 
+    get cartLink(): Locator {
+        return this.page.getByRole('link', { name: 'cart' });
+    }
+
+    // Item count badge on the cart link.
+    get cartQuantity(): Locator {
+        return this.page.getByTestId('cart-quantity');
+    }
+
     // ==================== Actions ====================
 
     /**
@@ -103,5 +112,14 @@ export class NavigationComponent {
     async signOut(): Promise<void> {
         await this.openUserMenu();
         await this.signOutLink.click();
+    }
+
+    /**
+     * Opens the shopping cart via the navigation cart link.
+     *
+     * @returns {Promise<void>}
+     */
+    async openCart(): Promise<void> {
+        await this.cartLink.click();
     }
 }

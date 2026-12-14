@@ -1,5 +1,7 @@
 import { test as base } from '@playwright/test';
 import { AppPage } from '../../pages/app/app.page';
+import { CheckoutPage } from '../../pages/app/checkout.page';
+import { ProductPage } from '../../pages/app/product.page';
 
 /**
  * Framework fixtures for page objects.
@@ -8,6 +10,10 @@ import { AppPage } from '../../pages/app/app.page';
 export type FrameworkFixtures = {
     /** Main application page object */
     appPage: AppPage;
+    /** Product detail page object */
+    productPage: ProductPage;
+    /** Checkout wizard page object (cart, sign in, billing, payment) */
+    checkoutPage: CheckoutPage;
     /** Clears cookies, permissions and the app's web storage so the test starts signed out */
     resetStorageState: () => Promise<void>;
 };
@@ -29,6 +35,14 @@ export type FrameworkFixtures = {
 export const test = base.extend<FrameworkFixtures>({
     appPage: async ({ page }, use) => {
         await use(new AppPage(page));
+    },
+
+    productPage: async ({ page }, use) => {
+        await use(new ProductPage(page));
+    },
+
+    checkoutPage: async ({ page }, use) => {
+        await use(new CheckoutPage(page));
     },
 
     resetStorageState: async ({ context, page }, use) => {

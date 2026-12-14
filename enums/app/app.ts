@@ -16,11 +16,25 @@ export enum Messages {
     EMAIL_REQUIRED = 'Email is required',
     PASSWORD_REQUIRED = 'Password is required',
     EMAIL_FORMAT_INVALID = 'Email format is invalid',
+    OUT_OF_STOCK = 'Out of stock',
+    PRODUCT_ADDED_TO_CART = 'Product added to shopping cart.',
+    PAYMENT_SUCCESSFUL = 'Payment was successful',
+    ORDER_CONFIRMED = 'Thanks for your order!',
 }
 
 /** UI route paths */
 export enum AppRoutes {
     LOGIN = '/auth/login',
+}
+
+/** Checkout payment-method options, as labelled in the Payment Method select */
+export enum PaymentMethods {
+    CASH_ON_DELIVERY = 'Cash on Delivery',
+}
+
+/** Checkout billing-address country options, as labelled in the Country select */
+export enum Countries {
+    GERMANY = 'Germany',
 }
 
 /** API endpoint paths */
@@ -32,6 +46,7 @@ export enum ApiEndpoints {
     BRANDS = '/brands',
     PRODUCTS = '/products',
     CARTS = '/carts',
+    POSTCODE_LOOKUP = '/postcode-lookup',
 }
 
 /**
