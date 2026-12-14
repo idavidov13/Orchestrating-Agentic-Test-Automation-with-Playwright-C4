@@ -47,6 +47,17 @@ export const MethodNotAllowedResponseSchema = z.strictObject({
 });
 
 /**
+ * Schema for 409 Conflict responses.
+ * Documented as components/responses/ConflictResponse with no body; live
+ * example from DELETE /products/{productId} of a product held in a cart:
+ * {"success": false, "message": "Seems like this product is used elsewhere."}.
+ */
+export const ConflictResponseSchema = z.strictObject({
+    success: z.boolean(),
+    message: z.string(),
+});
+
+/**
  * Schema for 422 Unprocessable Entity (validation) responses.
  * Live shape: a map of field name -> array of validation messages.
  */
@@ -62,6 +73,7 @@ export type NotFoundResponse = zOutput<typeof NotFoundResponseSchema>;
 export type MethodNotAllowedResponse = zOutput<
     typeof MethodNotAllowedResponseSchema
 >;
+export type ConflictResponse = zOutput<typeof ConflictResponseSchema>;
 export type UnprocessableEntityResponse = zOutput<
     typeof UnprocessableEntityResponseSchema
 >;

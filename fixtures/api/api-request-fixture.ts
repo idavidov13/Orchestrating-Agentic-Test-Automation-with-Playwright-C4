@@ -1,5 +1,8 @@
 import { test as base } from '@playwright/test';
-import { loadUserAccessToken } from '../../helpers/app/createStorageState';
+import {
+    loadAdminAccessToken,
+    loadUserAccessToken,
+} from '../../helpers/app/createStorageState';
 import { apiRequest as apiRequestOriginal } from './plain-function';
 import {
     ApiRequestFn,
@@ -11,7 +14,8 @@ import {
 /**
  * Worker-scoped fixtures of the API layer.
  * `accessTokenLoaded` runs once per worker process before any test and
- * publishes the token minted by the `setup-api` project as `process.env.ACCESS_TOKEN`.
+ * publishes the tokens minted by the `setup-api` project as
+ * `process.env.ACCESS_TOKEN` and `process.env.ADMIN_ACCESS_TOKEN`.
  */
 type ApiWorkerFixtures = {
     accessTokenLoaded: void;
@@ -21,6 +25,7 @@ export const test = base.extend<ApiRequestMethods, ApiWorkerFixtures>({
     accessTokenLoaded: [
         async ({}, use): Promise<void> => {
             loadUserAccessToken();
+            loadAdminAccessToken();
             await use();
         },
         { scope: 'worker', auto: true },

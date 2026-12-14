@@ -8,11 +8,19 @@
  */
 
 import { expect, test } from '../../fixtures/pom/test-options';
-import { setUserAccessToken } from '../../helpers/app/createStorageState';
+import {
+    setAdminAccessToken,
+    setUserAccessToken,
+} from '../../helpers/app/createStorageState';
 
 test.describe('auth setup - API', () => {
     test('setup authentication - API token', async ({ apiRequest }) => {
         await setUserAccessToken(apiRequest);
         expect(process.env['ACCESS_TOKEN']).toBeDefined();
+    });
+
+    test('setup authentication - API admin token', async ({ apiRequest }) => {
+        await setAdminAccessToken(apiRequest);
+        expect(process.env['ADMIN_ACCESS_TOKEN']).toBeDefined();
     });
 });

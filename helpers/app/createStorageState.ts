@@ -118,3 +118,57 @@ export function loadUserAccessToken(): void {
 
     process.env['ACCESS_TOKEN'] = access_token;
 }
+
+/**
+ * Authenticates the admin account (`ADMIN_EMAIL`/`ADMIN_PASSWORD`) via API
+ * and saves the validated login response to
+ * `StorageStatePaths.API_ADMIN_ACCESS_TOKEN`, for admin-only endpoints such
+ * as DELETE /products/{productId}. Workers load it with `loadAdminAccessToken()`.
+ *
+ * @param {ApiRequestFn} apiRequest - The API request function from fixtures.
+ * @returns {Promise<void>} Resolves when the token file is written.
+ */
+export async function setAdminAccessToken(
+    apiRequest: ApiRequestFn
+): Promise<void> {
+    const { status, body } = await apiRequest<UserResponse>({
+        method: 'POST',
+        url: ApiEndpoints.LOGIN,
+        baseUrl: process.env.API_URL,
+        body: {
+            email: process.env.ADMIN_EMAIL,
+            password: process.env.ADMIN_PASSWORD,
+        },
+    });
+
+    expect(status).toBe(200);
+    expect(UserResponseSchema.parse(body)).toBeTruthy();
+
+    fs.mkdirSync(path.dirname(StorageStatePaths.API_ADMIN_ACCESS_TOKEN), {
+        recursive: true,
+    });
+    fs.writeFileSync(
+        StorageStatePaths.API_ADMIN_ACCESS_TOKEN,
+        JSON.stringify(body, null, 2)
+    );
+
+    process.env['ADMIN_ACCESS_TOKEN'] = body.access_token;
+}
+
+/**
+ * Loads the admin token saved by `setAdminAccessToken()` into
+ * `process.env.ADMIN_ACCESS_TOKEN` for the current worker process.
+ * A missing file leaves the variable unset, as `loadUserAccessToken()` does.
+ *
+ * @returns {void}
+ */
+export function loadAdminAccessToken(): void {
+    if (!fs.existsSync(StorageStatePaths.API_ADMIN_ACCESS_TOKEN)) return;
+
+    const raw: unknown = JSON.parse(
+        fs.readFileSync(StorageStatePaths.API_ADMIN_ACCESS_TOKEN, 'utf-8')
+    );
+    const { access_token } = UserResponseSchema.parse(raw);
+
+    process.env['ADMIN_ACCESS_TOKEN'] = access_token;
+}

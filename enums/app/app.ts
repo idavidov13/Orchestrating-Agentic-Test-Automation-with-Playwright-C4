@@ -30,6 +30,40 @@ export enum ApiEndpoints {
     CURRENT_USER = '/users/me',
     REGISTER = '/users/register',
     BRANDS = '/brands',
+    PRODUCTS = '/products',
+    CARTS = '/carts',
+}
+
+/**
+ * GET /products query-parameter values (docs/openAPI.json, operationId getProducts).
+ * `between` and `sort` take the documented `column,...` formats.
+ */
+export enum ProductQuery {
+    SORT_NAME_ASC = 'name,asc',
+    SORT_NAME_DESC = 'name,desc',
+    SORT_PRICE_ASC = 'price,asc',
+    SORT_PRICE_DESC = 'price,desc',
+    RENTAL = 'true',
+}
+
+/** Price bounds for the GET /products `between=price,MIN,MAX` filter */
+export enum ProductPriceRange {
+    MIN = 10,
+    MAX = 30,
+}
+
+/** Product CO2 ratings: A from the contract example, B-E from live catalogue data */
+export enum Co2Rating {
+    A = 'A',
+    B = 'B',
+    C = 'C',
+    D = 'D',
+    E = 'E',
+}
+
+/** Pagination values for the GET /products `page` parameter */
+export enum ProductPagination {
+    SECOND_PAGE = 2,
 }
 
 /**
@@ -39,4 +73,5 @@ export enum ApiEndpoints {
 export enum StorageStatePaths {
     APP = '.auth/app/appStorageState.json',
     API_ACCESS_TOKEN = '.auth/app/apiAccessToken.json',
+    API_ADMIN_ACCESS_TOKEN = '.auth/app/apiAdminAccessToken.json',
 }
