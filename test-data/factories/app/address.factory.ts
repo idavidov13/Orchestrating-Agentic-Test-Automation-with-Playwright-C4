@@ -1,4 +1,4 @@
-import { faker, fakerDE } from '@faker-js/faker';
+import { fakerDE } from '@faker-js/faker';
 import { Countries } from '../../../enums/app/app';
 import {
     BillingAddress,
@@ -20,7 +20,8 @@ export const generateBillingAddress = (
     overrides?: Partial<BillingAddress>
 ): BillingAddress => {
     const defaultAddress: BillingAddress = {
-        country: faker.helpers.enumValue(Countries),
+        // Pinned: the postal code and house number generators below are German.
+        country: Countries.GERMANY,
         postalCode: fakerDE.location.zipCode(),
         houseNumber: fakerDE.location.buildingNumber(),
     };

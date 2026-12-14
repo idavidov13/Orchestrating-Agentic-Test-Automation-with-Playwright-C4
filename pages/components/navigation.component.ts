@@ -58,7 +58,7 @@ export class NavigationComponent {
     }
 
     get cartLink(): Locator {
-        return this.page.getByRole('link', { name: 'cart' });
+        return this.page.getByRole('link', { name: 'cart', exact: true });
     }
 
     // Item count badge on the cart link.

@@ -136,11 +136,11 @@ export class AppPage {
 
     /**
      * Opens the first in-stock product from the home page product list.
-     * Callers assert the list has loaded (`availableProductCards`) first.
      *
      * @returns {Promise<string>} The name of the opened product.
      */
     async openFirstAvailableProduct(): Promise<string> {
+        await expect(this.availableProductCards).not.toHaveCount(0);
         const [firstName] = await this.availableProductCards
             .getByRole('heading', { level: 5 })
             .allInnerTexts();

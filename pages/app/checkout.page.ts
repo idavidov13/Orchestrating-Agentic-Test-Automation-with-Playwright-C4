@@ -18,10 +18,6 @@ export class CheckoutPage {
         return this.page.getByRole('cell', { name, exact: true });
     }
 
-    get cartTotal(): Locator {
-        return this.page.getByTestId('cart-total');
-    }
-
     get proceedFromCartButton(): Locator {
         return this.page.getByTestId('proceed-1');
     }
@@ -44,14 +40,6 @@ export class CheckoutPage {
 
     get houseNumberInput(): Locator {
         return this.page.getByLabel('House number');
-    }
-
-    get streetInput(): Locator {
-        return this.page.getByLabel('Street');
-    }
-
-    get cityInput(): Locator {
-        return this.page.getByLabel('City');
     }
 
     get stateInput(): Locator {
@@ -86,6 +74,12 @@ export class CheckoutPage {
         return this.page.getByText(Messages.ORDER_CONFIRMED);
     }
 
+    get postalCodeFormatError(): Locator {
+        return this.page.getByRole('alert').filter({
+            hasText: Messages.POSTAL_CODE_FORMAT_INVALID,
+        });
+    }
+
     // ==================== Actions ====================
 
     /**
@@ -115,13 +109,18 @@ export class CheckoutPage {
      */
     async fillBillingAddress(address: BillingAddress): Promise<void> {
         await this.countrySelect.selectOption({ label: address.country });
-        const lookup = this.page.waitForResponse((response) =>
-            response.url().includes(ApiEndpoints.POSTCODE_LOOKUP)
+        const lookup = this.page.waitForResponse(
+            (response) =>
+                response.url().includes(ApiEndpoints.POSTCODE_LOOKUP) &&
+                response.ok()
         );
         await this.postalCodeInput.fill(address.postalCode);
         await this.houseNumberInput.fill(address.houseNumber);
         await this.houseNumberInput.blur();
         await lookup;
+        // State starts empty (street and city come prefilled from the profile),
+        // so a filled state proves the lookup populated the address.
+        await expect(this.stateInput).not.toHaveValue('');
         await this.proceedFromBillingButton.click();
     }
 

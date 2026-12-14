@@ -20,6 +20,7 @@ export enum Messages {
     PRODUCT_ADDED_TO_CART = 'Product added to shopping cart.',
     PAYMENT_SUCCESSFUL = 'Payment was successful',
     ORDER_CONFIRMED = 'Thanks for your order!',
+    POSTAL_CODE_FORMAT_INVALID = 'The postal code format is not valid for the selected country.',
 }
 
 /** UI route paths */

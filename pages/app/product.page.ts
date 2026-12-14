@@ -10,7 +10,7 @@ export class ProductPage {
     // ==================== Locators ====================
 
     productHeading(name: string): Locator {
-        return this.page.getByRole('heading', { level: 1, name });
+        return this.page.getByRole('heading', { level: 1, name, exact: true });
     }
 
     get quantityInput(): Locator {
